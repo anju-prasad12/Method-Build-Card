@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Method Build Card</title>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+
+<header class="top">
+  <div class="meta">Section 4.1 Build the Method · Prompt Card · AAI-E-MC4-S01-CARD01</div>
+  <h1>Method Build Card</h1>
+  <p class="lead">Use this card to plan one weekly task and build an AI method for it. Fill the front first, then the back.</p>
+  <p class="how"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About 30 minutes. Use only made-up or approved information.</p>
+</header>
+
+<div class="controls">
+  <div class="seg" role="group" aria-label="Card mode">
+    <button type="button" data-mode="blank" aria-pressed="true">My blank card</button>
+    <button type="button" data-mode="example" aria-pressed="false">See a filled example</button>
+  </div>
+  <div class="seg" role="tablist" aria-label="Card side">
+    <button type="button" role="tab" id="tab-front" aria-controls="side-front" aria-selected="true">Front: plan the task</button>
+    <button type="button" role="tab" id="tab-back" aria-controls="side-back" aria-selected="false" tabindex="-1">Back: build the method</button>
+  </div>
+</div>
+
+<p class="example-note" id="exampleNote" hidden>
+  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+  Example only. Imran is an ITI Electrician trainee. All data is made up. Switch to “My blank card” to fill your own.
+</p>
+
+<!-- FRONT -->
+<section class="card side" id="side-front" role="tabpanel" aria-labelledby="tab-front">
+  <div class="side-head">
+    <span class="side-label">Front</span>
+    <h2>Plan the task</h2>
+  </div>
+
+  <div class="zone">
+    <h3><span class="num">1</span>The task</h3>
+    <label class="f"><span>What task will you do?</span>
+      <input type="text" data-k="task" placeholder="Example: weekly summary of club activities"></label>
+    <fieldset class="f">
+      <legend>How often does it happen?</legend>
+      <div class="chips">
+        <label><input type="radio" name="freq" value="Daily" data-k="freq"> Daily</label>
+        <label><input type="radio" name="freq" value="Weekly" data-k="freq"> Weekly</label>
+        <label><input type="radio" name="freq" value="Monthly" data-k="freq"> Monthly</label>
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="zone two">
+    <div>
+      <h3><span class="num">2</span>What goes in</h3>
+      <label class="f"><span>Input (list, sheet, notes)</span>
+        <textarea rows="2" data-k="input"></textarea></label>
+      <label class="f"><span>Where does it come from?</span>
+        <input type="text" data-k="inputFrom"></label>
+    </div>
+    <div>
+      <h3><span class="num">3</span>What comes out</h3>
+      <label class="f"><span>Output (table, summary, list)</span>
+        <textarea rows="2" data-k="output"></textarea></label>
+      <label class="f"><span>What does “good” look like?</span>
+        <input type="text" data-k="good"></label>
+    </div>
+  </div>
+
+  <div class="zone">
+    <h3><span class="num">4</span>How you do it today, without AI</h3>
+    <p class="hint">This is your starting point. Later you compare against it.</p>
+    <div class="grid2">
+      <label class="f"><span>Steps you follow</span><textarea rows="2" data-k="steps"></textarea></label>
+      <label class="f"><span>Time it takes you</span><input type="text" data-k="time" placeholder="Example: 35 minutes"></label>
+      <label class="f"><span>How you check it now</span><input type="text" data-k="checkNow"></label>
+      <label class="f"><span>Special cases</span><input type="text" data-k="special"></label>
+    </div>
+    <label class="f"><span>Decisions only a person makes</span><input type="text" data-k="decisions"></label>
+  </div>
+
+  <div class="zone check-zone">
+    <h3><span class="num">5</span>Safe to use AI? Tick all five</h3>
+    <ul class="ticks">
+      <li><label><input type="checkbox" data-k="s1"> The task repeats often.</label></li>
+      <li><label><input type="checkbox" data-k="s2"> My instructor or college allows AI for it.</label></li>
+      <li><label><input type="checkbox" data-k="s3"> No personal or secret data (Aadhaar, phone numbers, marks, passwords).</label></li>
+      <li><label><input type="checkbox" data-k="s4"> It is not a safety or high-stakes decision.</label></li>
+      <li><label><input type="checkbox" data-k="s5"> It is not a test or assignment I must do myself.</label></li>
+    </ul>
+    <p class="tally" id="safeTally" aria-live="polite"></p>
+  </div>
+
+  <div class="stop" role="note">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3h7.6L21 8.2v7.6L15.8 21H8.2L3 15.8V8.2z"/><path d="M8 12h8"/></svg>
+    <div><strong>Stop and ask a person</strong> if any box above is not ticked. Not every task should use AI.</div>
+  </div>
+</section>
+
+<!-- BACK -->
+<section class="card side" id="side-back" role="tabpanel" aria-labelledby="tab-back" hidden>
+  <div class="side-head">
+    <span class="side-label">Back</span>
+    <h2>Build the method</h2>
+  </div>
+
+  <div class="zone">
+    <h3><span class="num">6</span>Instruction set</h3>
+    <p class="hint">The same written steps you give the AI every time.</p>
+    <ul class="ticks">
+      <li><label><input type="checkbox" data-k="i1"> Steps are the same every week.</label></li>
+      <li><label><input type="checkbox" data-k="i2"> It says what to use, and what not to use.</label></li>
+      <li><label><input type="checkbox" data-k="i3"> It says the exact output format.</label></li>
+      <li><label><input type="checkbox" data-k="i4"> It tells the AI not to guess.</label></li>
+      <li><label><input type="checkbox" data-k="i5"> It is saved where others can find it.</label></li>
+    </ul>
+
+    <div class="prompts">
+      <h4>Lines you can copy into your instruction set</h4>
+      <div class="prompt"><code>Use only the input and the reference pack I give you.</code><button type="button" class="copy">Copy</button></div>
+      <div class="prompt"><code>If any information is missing, write “Missing”. Do not guess.</code><button type="button" class="copy">Copy</button></div>
+      <div class="prompt"><code>Give the output as a table with these columns: [your columns].</code><button type="button" class="copy">Copy</button></div>
+      <div class="prompt"><code>At the end, list anything you were not sure about.</code><button type="button" class="copy">Copy</button></div>
+    </div>
+  </div>
+
+  <div class="zone">
+    <h3><span class="num">7</span>Reference pack</h3>
+    <p class="hint">Approved material the AI may use. Nothing personal or secret.</p>
+    <div class="table-scroll">
+      <table class="reg">
+        <thead><tr><th scope="col">Item</th><th scope="col">Approved by</th><th scope="col">Version or date</th></tr></thead>
+        <tbody>
+          <tr><td><input type="text" data-k="r1a" aria-label="Item 1"></td><td><input type="text" data-k="r1b" aria-label="Item 1 approved by"></td><td><input type="text" data-k="r1c" aria-label="Item 1 version or date"></td></tr>
+          <tr><td><input type="text" data-k="r2a" aria-label="Item 2"></td><td><input type="text" data-k="r2b" aria-label="Item 2 approved by"></td><td><input type="text" data-k="r2c" aria-label="Item 2 version or date"></td></tr>
+          <tr><td><input type="text" data-k="r3a" aria-label="Item 3"></td><td><input type="text" data-k="r3b" aria-label="Item 3 approved by"></td><td><input type="text" data-k="r3c" aria-label="Item 3 version or date"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="zone checkpoint">
+    <h3><span class="num">8</span>Checkpoint</h3>
+    <p class="hint">Where would a mistake cost the most? Put the check just before it.</p>
+    <div class="grid2">
+      <label class="f"><span>Costliest mistake</span><input type="text" data-k="cMistake"></label>
+      <label class="f"><span>Check happens before</span><input type="text" data-k="cBefore"></label>
+      <label class="f"><span>Who checks</span><input type="text" data-k="cWho"></label>
+      <label class="f"><span>What they check</span><input type="text" data-k="cWhat"></label>
+    </div>
+  </div>
+
+  <div class="zone two">
+    <div>
+      <h3><span class="num">9</span>Test status</h3>
+      <fieldset class="f">
+        <legend>Where are you now?</legend>
+        <div class="chips">
+          <label><input type="radio" name="test" value="Not tested" data-k="test"> Not tested</label>
+          <label><input type="radio" name="test" value="Testing" data-k="test"> Testing</label>
+          <label><input type="radio" name="test" value="Passed" data-k="test"> Passed</label>
+        </div>
+      </fieldset>
+      <label class="f"><span>Result compared with your “today” time</span><input type="text" data-k="testResult"></label>
+    </div>
+    <div>
+      <h3><span class="num">10</span>Version and owner</h3>
+      <div class="grid2 tight">
+        <label class="f"><span>Version</span><input type="text" data-k="ver" placeholder="v1"></label>
+        <label class="f"><span>Date</span><input type="text" data-k="date"></label>
+      </div>
+      <label class="f"><span>Owner (who is responsible)</span><input type="text" data-k="owner"></label>
+      <label class="f"><span>What changed in this version</span><input type="text" data-k="changed"></label>
+    </div>
+  </div>
+
+  <div class="stop" role="note">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3h7.6L21 8.2v7.6L15.8 21H8.2L3 15.8V8.2z"/><path d="M8 12h8"/></svg>
+    <div><strong>Stop and ask a person</strong> if the input has personal data, the input is unclear, or the checkpoint finds an error. You do not have to process every input.</div>
+  </div>
+</section>
+
+<div class="actions">
+  <button type="button" class="btn" id="printBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Print both sides</button>
+  <button type="button" class="btn ghost" id="clearBtn">Clear my card</button>
+  <span class="saved" id="saved" aria-live="polite"></span>
+</div>
+
+<section class="card next">
+  <h3>Do this now</h3>
+  <p>Pick one task you do every week. Fill the front of the card today. Show it to your instructor before you build the back.</p>
+</section>
+
+<footer>
+  <dl>
+    <dt>Segment</dt><dd class="mono">AAI-E-MC4-S01-CARD01</dd>
+    <dt>Module</dt><dd>AAI-E-MC4 · Section 4.1 Build the Method</dd>
+    <dt>Type</dt><dd>Prompt Card · Theory · 0.5 hours</dd>
+    <dt>Mapped criteria</dt><dd class="mono">PC 1.1 to 1.4, PC 2.1 to 2.5</dd>
+  </dl>
+  <p>Swift AI Academy · Draft for review</p>
+</footer>
+</main>
+<script src="script.js" defer></script>
+</body>
+</html>
