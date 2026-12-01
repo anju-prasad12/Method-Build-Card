@@ -74,20 +74,6 @@
   }
   modeBtns.forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode);});});
 
-  var tabs=[document.getElementById('tab-front'),document.getElementById('tab-back')];
-  function setSide(i){
-    tabs.forEach(function(tb,j){
-      var on=i===j;tb.setAttribute('aria-selected',on);tb.tabIndex=on?0:-1;
-      document.getElementById(tb.getAttribute('aria-controls')).hidden=!on;
-    });
-  }
-  tabs.forEach(function(tb,i){
-    tb.addEventListener('click',function(){setSide(i);});
-    tb.addEventListener('keydown',function(e){
-      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var n=1-i;setSide(n);tabs[n].focus();}
-    });
-  });
-
   [].slice.call(document.querySelectorAll('.copy')).forEach(function(btn){
     btn.addEventListener('click',function(){
       var text=btn.previousElementSibling.textContent;
@@ -109,4 +95,41 @@
   });
 
   setMode('blank');
+
+  /* ---- slide deck: cover + Back / Next paging ---- */
+  var $=function(s){return document.querySelector(s);};
+  var $$=function(s){return [].slice.call(document.querySelectorAll(s));};
+  var cover=$('#cover'),deck=$('#deck'),deckFoot=$('#deckFoot');
+  var pages=$$('#deck > .page');
+  var backBtn=$('#backBtn'),nextBtn=$('#nextBtn'),deckCount=$('#deckCount'),deckFill=$('#deckFill');
+  var coverHint=$('#coverHint');
+  if(coverHint)coverHint.textContent=pages.length+' slides · your answers save on this device as you go';
+  var cur=0;
+
+  function showPage(i){
+    cur=Math.max(0,Math.min(pages.length-1,i));
+    pages.forEach(function(p,idx){p.hidden=idx!==cur;});
+    backBtn.disabled=cur===0;
+    var last=cur===pages.length-1;
+    nextBtn.hidden=last;
+    deckCount.textContent=(cur+1)+' / '+pages.length;
+    deckFill.style.width=((cur+1)/pages.length*100)+'%';
+    window.scrollTo(0,0);
+  }
+
+  function openDeck(i){
+    cover.hidden=true;deck.hidden=false;deckFoot.hidden=false;
+    showPage(i);
+  }
+
+  $('#startBtn').addEventListener('click',function(){openDeck(0);});
+  backBtn.addEventListener('click',function(){showPage(cur-1);});
+  nextBtn.addEventListener('click',function(){showPage(cur+1);});
+  $$('[data-goto]').forEach(function(b){
+    b.addEventListener('click',function(){openDeck(parseInt(b.dataset.goto,10));});
+  });
+  var restartBtn=$('#restartBtn');
+  if(restartBtn)restartBtn.addEventListener('click',function(){
+    deck.hidden=true;deckFoot.hidden=true;cover.hidden=false;window.scrollTo(0,0);
+  });
 })();

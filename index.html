@@ -11,119 +11,141 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="wrap">
 
-<header class="hero">
-  <span class="badge-pill"><span class="dot"></span>Section 4.1 Build the Method · Prompt Card</span>
-  <h1>Method Build Card</h1>
-  <p class="lead">Use this card to plan one weekly task and build an AI method for it. Fill the front first, then the back.</p>
-  <div class="facts">
-    <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About 30 minutes</span>
-    <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Made-up or approved data only</span>
-    <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>AAI-E-MC4-S01-CARD01</span>
+<section class="cover" id="cover">
+  <div class="cover-inner">
+    <span class="badge-pill"><span class="dot"></span>Section 4.1 Build the Method · Prompt Card</span>
+    <h1>Method Build Card</h1>
+    <p class="lead">Use this card to plan one weekly task and build an AI method for it. Fill the front first, then the back.</p>
+    <div class="facts">
+      <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About 30 minutes</span>
+      <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Made-up or approved data only</span>
+      <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>AAI-E-MC4-S01-CARD01</span>
+    </div>
+    <button type="button" class="btn start" id="startBtn">Start the card
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+    </button>
+    <p class="cover-hint" id="coverHint"></p>
   </div>
-</header>
+</section>
 
-<div class="controls">
+<main class="wrap deck" id="deck" hidden>
+
+<!-- 0: mode + jump nav -->
+<section class="card lane page" aria-labelledby="modeH">
+  <h2 id="modeH" class="h3">Choose how to use this card</h2>
+  <p class="hint">See a worked example first, or jump straight into your own blank card. You can switch any time.</p>
   <div class="seg" role="group" aria-label="Card mode">
     <button type="button" data-mode="blank" aria-pressed="true">My blank card</button>
     <button type="button" data-mode="example" aria-pressed="false">See a filled example</button>
   </div>
-  <div class="seg" role="tablist" aria-label="Card side">
-    <button type="button" role="tab" id="tab-front" aria-controls="side-front" aria-selected="true">Front: plan the task</button>
-    <button type="button" role="tab" id="tab-back" aria-controls="side-back" aria-selected="false" tabindex="-1">Back: build the method</button>
+  <p class="example-note" id="exampleNote" hidden>
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    Example only. Imran is an ITI Electrician trainee. All data is made up. Switch to "My blank card" to fill your own.
+  </p>
+
+  <nav class="plan" aria-label="Jump to a step">
+    <p class="hint small plan-h">Tap any step below to jump straight to it.</p>
+    <ol>
+      <li><button type="button" class="plan-link" data-goto="1" style="--step-c:var(--royal)"><span class="m">3 min</span>The task</button></li>
+      <li><button type="button" class="plan-link" data-goto="2" style="--step-c:var(--teal)"><span class="m">5 min</span>What goes in / out</button></li>
+      <li><button type="button" class="plan-link" data-goto="3" style="--step-c:var(--pink)"><span class="m">5 min</span>How you do it today</button></li>
+      <li><button type="button" class="plan-link" data-goto="4" style="--step-c:var(--violet)"><span class="m">2 min</span>Safe to use AI?</button></li>
+      <li><button type="button" class="plan-link" data-goto="5" style="--step-c:var(--green)"><span class="m">8 min</span>Instruction set</button></li>
+      <li><button type="button" class="plan-link" data-goto="6" style="--step-c:var(--blue)"><span class="m">4 min</span>Reference pack</button></li>
+      <li><button type="button" class="plan-link" data-goto="7" style="--step-c:var(--orange)"><span class="m">3 min</span>Checkpoint</button></li>
+      <li><button type="button" class="plan-link" data-goto="8" style="--step-c:var(--royal2)"><span class="m">5 min</span>Test &amp; version</button></li>
+      <li><button type="button" class="plan-link" data-goto="9" style="--step-c:var(--gold)"><span class="m">final</span>Print &amp; next steps</button></li>
+    </ol>
+  </nav>
+</section>
+
+<!-- 1 -->
+<section class="zone page" id="s1" style="--step-c:var(--royal)">
+  <p class="side-label">Front</p>
+  <div class="zone-head">
+    <span class="num">1</span>
+    <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+    <h3>The task</h3>
+    <span class="m">3 min</span>
   </div>
-</div>
-
-<p class="example-note" id="exampleNote" hidden>
-  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-  Example only. Imran is an ITI Electrician trainee. All data is made up. Switch to "My blank card" to fill your own.
-</p>
-
-<!-- FRONT -->
-<section class="side" id="side-front" role="tabpanel" aria-labelledby="tab-front">
-  <div class="side-head">
-    <span class="side-label">Front</span>
-    <h2>Plan the task</h2>
-  </div>
-
-  <div class="zone" style="--step-c:var(--royal)">
-    <div class="zone-head">
-      <span class="num">1</span>
-      <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
-      <h3>The task</h3>
-      <span class="m">3 min</span>
+  <label class="f"><span>What task will you do?</span>
+    <input type="text" data-k="task" placeholder="Example: weekly summary of club activities"></label>
+  <fieldset class="f">
+    <legend>How often does it happen?</legend>
+    <div class="chips">
+      <label><input type="radio" name="freq" value="Daily" data-k="freq"> Daily</label>
+      <label><input type="radio" name="freq" value="Weekly" data-k="freq"> Weekly</label>
+      <label><input type="radio" name="freq" value="Monthly" data-k="freq"> Monthly</label>
     </div>
-    <label class="f"><span>What task will you do?</span>
-      <input type="text" data-k="task" placeholder="Example: weekly summary of club activities"></label>
-    <fieldset class="f">
-      <legend>How often does it happen?</legend>
-      <div class="chips">
-        <label><input type="radio" name="freq" value="Daily" data-k="freq"> Daily</label>
-        <label><input type="radio" name="freq" value="Weekly" data-k="freq"> Weekly</label>
-        <label><input type="radio" name="freq" value="Monthly" data-k="freq"> Monthly</label>
-      </div>
-    </fieldset>
-  </div>
+  </fieldset>
+</section>
 
+<!-- 2 -->
+<section class="page" id="s2">
+  <p class="side-label">Front</p>
   <div class="zone two">
-    <div class="subcard" style="--step-c:var(--teal)">
-      <div class="zone-head">
-        <span class="num">2</span>
-        <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12"/><path d="M6 12l6 6 6-6"/><path d="M4 20h16"/></svg>
-        <h3>What goes in</h3>
-      </div>
-      <label class="f"><span>Input (list, sheet, notes)</span>
-        <textarea rows="2" data-k="input"></textarea></label>
-      <label class="f"><span>Where does it come from?</span>
-        <input type="text" data-k="inputFrom"></label>
-    </div>
-    <div class="subcard" style="--step-c:var(--gold)">
-      <div class="zone-head">
-        <span class="num">3</span>
-        <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V8"/><path d="M6 12l6-6 6 6"/><path d="M4 20h16"/></svg>
-        <h3>What comes out</h3>
-      </div>
-      <label class="f"><span>Output (table, summary, list)</span>
-        <textarea rows="2" data-k="output"></textarea></label>
-      <label class="f"><span>What does "good" look like?</span>
-        <input type="text" data-k="good"></label>
-    </div>
-  </div>
-
-  <div class="zone" style="--step-c:var(--pink)">
+  <div class="subcard" style="--step-c:var(--teal)">
     <div class="zone-head">
-      <span class="num">4</span>
-      <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 8v4l3 2"/></svg>
-      <h3>How you do it today, without AI</h3>
-      <span class="m">5 min</span>
+      <span class="num">2</span>
+      <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12"/><path d="M6 12l6 6 6-6"/><path d="M4 20h16"/></svg>
+      <h3>What goes in</h3>
     </div>
-    <p class="hint">This is your starting point. Later you compare against it.</p>
-    <div class="grid2">
-      <label class="f"><span>Steps you follow</span><textarea rows="2" data-k="steps"></textarea></label>
-      <label class="f"><span>Time it takes you</span><input type="text" data-k="time" placeholder="Example: 35 minutes"></label>
-      <label class="f"><span>How you check it now</span><input type="text" data-k="checkNow"></label>
-      <label class="f"><span>Special cases</span><input type="text" data-k="special"></label>
-    </div>
-    <label class="f"><span>Decisions only a person makes</span><input type="text" data-k="decisions"></label>
+    <label class="f"><span>Input (list, sheet, notes)</span>
+      <textarea rows="2" data-k="input"></textarea></label>
+    <label class="f"><span>Where does it come from?</span>
+      <input type="text" data-k="inputFrom"></label>
   </div>
-
-  <div class="zone" style="--step-c:var(--violet)">
+  <div class="subcard" style="--step-c:var(--gold)">
     <div class="zone-head">
-      <span class="num">5</span>
-      <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-      <h3>Safe to use AI? Tick all five</h3>
-      <span class="m">2 min</span>
+      <span class="num">3</span>
+      <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V8"/><path d="M6 12l6-6 6 6"/><path d="M4 20h16"/></svg>
+      <h3>What comes out</h3>
     </div>
-    <ul class="ticks">
-      <li><label><input type="checkbox" data-k="s1"> The task repeats often.</label></li>
-      <li><label><input type="checkbox" data-k="s2"> My instructor or college allows AI for it.</label></li>
-      <li><label><input type="checkbox" data-k="s3"> No personal or secret data (Aadhaar, phone numbers, marks, passwords).</label></li>
-      <li><label><input type="checkbox" data-k="s4"> It is not a safety or high-stakes decision.</label></li>
-      <li><label><input type="checkbox" data-k="s5"> It is not a test or assignment I must do myself.</label></li>
-    </ul>
-    <p class="tally" id="safeTally" aria-live="polite"></p>
+    <label class="f"><span>Output (table, summary, list)</span>
+      <textarea rows="2" data-k="output"></textarea></label>
+    <label class="f"><span>What does "good" look like?</span>
+      <input type="text" data-k="good"></label>
   </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="zone page" id="s3" style="--step-c:var(--pink)">
+  <p class="side-label">Front</p>
+  <div class="zone-head">
+    <span class="num">4</span>
+    <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 8v4l3 2"/></svg>
+    <h3>How you do it today, without AI</h3>
+    <span class="m">5 min</span>
+  </div>
+  <p class="hint">This is your starting point. Later you compare against it.</p>
+  <div class="grid2">
+    <label class="f"><span>Steps you follow</span><textarea rows="2" data-k="steps"></textarea></label>
+    <label class="f"><span>Time it takes you</span><input type="text" data-k="time" placeholder="Example: 35 minutes"></label>
+    <label class="f"><span>How you check it now</span><input type="text" data-k="checkNow"></label>
+    <label class="f"><span>Special cases</span><input type="text" data-k="special"></label>
+  </div>
+  <label class="f"><span>Decisions only a person makes</span><input type="text" data-k="decisions"></label>
+</section>
+
+<!-- 4 -->
+<section class="zone page" id="s4" style="--step-c:var(--violet)">
+  <p class="side-label">Front</p>
+  <div class="zone-head">
+    <span class="num">5</span>
+    <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+    <h3>Safe to use AI? Tick all five</h3>
+    <span class="m">2 min</span>
+  </div>
+  <ul class="ticks">
+    <li><label><input type="checkbox" data-k="s1"> The task repeats often.</label></li>
+    <li><label><input type="checkbox" data-k="s2"> My instructor or college allows AI for it.</label></li>
+    <li><label><input type="checkbox" data-k="s3"> No personal or secret data (Aadhaar, phone numbers, marks, passwords).</label></li>
+    <li><label><input type="checkbox" data-k="s4"> It is not a safety or high-stakes decision.</label></li>
+    <li><label><input type="checkbox" data-k="s5"> It is not a test or assignment I must do myself.</label></li>
+  </ul>
+  <p class="tally" id="safeTally" aria-live="polite"></p>
 
   <div class="stop" role="note">
     <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3h7.6L21 8.2v7.6L15.8 21H8.2L3 15.8V8.2z"/><path d="M8 12h8"/></svg>
@@ -131,104 +153,70 @@
   </div>
 </section>
 
-<!-- BACK -->
-<section class="side" id="side-back" role="tabpanel" aria-labelledby="tab-back" hidden>
-  <div class="side-head">
-    <span class="side-label">Back</span>
-    <h2>Build the method</h2>
+<!-- 5 -->
+<section class="zone page" id="s5" style="--step-c:var(--green)">
+  <p class="side-label">Back</p>
+  <div class="zone-head">
+    <span class="num">6</span>
+    <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M4 6l1 1 2-2"/><path d="M4 12l1 1 2-2"/><path d="M4 18l1 1 2-2"/></svg>
+    <h3>Instruction set</h3>
+    <span class="m">8 min</span>
   </div>
+  <p class="hint">The same written steps you give the AI every time.</p>
+  <ul class="ticks">
+    <li><label><input type="checkbox" data-k="i1"> Steps are the same every week.</label></li>
+    <li><label><input type="checkbox" data-k="i2"> It says what to use, and what not to use.</label></li>
+    <li><label><input type="checkbox" data-k="i3"> It says the exact output format.</label></li>
+    <li><label><input type="checkbox" data-k="i4"> It tells the AI not to guess.</label></li>
+    <li><label><input type="checkbox" data-k="i5"> It is saved where others can find it.</label></li>
+  </ul>
 
-  <div class="zone" style="--step-c:var(--green)">
-    <div class="zone-head">
-      <span class="num">6</span>
-      <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M4 6l1 1 2-2"/><path d="M4 12l1 1 2-2"/><path d="M4 18l1 1 2-2"/></svg>
-      <h3>Instruction set</h3>
-      <span class="m">8 min</span>
-    </div>
-    <p class="hint">The same written steps you give the AI every time.</p>
-    <ul class="ticks">
-      <li><label><input type="checkbox" data-k="i1"> Steps are the same every week.</label></li>
-      <li><label><input type="checkbox" data-k="i2"> It says what to use, and what not to use.</label></li>
-      <li><label><input type="checkbox" data-k="i3"> It says the exact output format.</label></li>
-      <li><label><input type="checkbox" data-k="i4"> It tells the AI not to guess.</label></li>
-      <li><label><input type="checkbox" data-k="i5"> It is saved where others can find it.</label></li>
-    </ul>
-
-    <div class="prompts">
-      <h4><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;color:var(--gold2)"><path d="M9 3h6"/><path d="M10 3v6l-5.5 9a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7.5 15h9"/></svg>Lines you can copy into your instruction set</h4>
-      <div class="prompt"><code>Use only the input and the reference pack I give you.</code><button type="button" class="copy">Copy</button></div>
-      <div class="prompt"><code>If any information is missing, write "Missing". Do not guess.</code><button type="button" class="copy">Copy</button></div>
-      <div class="prompt"><code>Give the output as a table with these columns: [your columns].</code><button type="button" class="copy">Copy</button></div>
-      <div class="prompt"><code>At the end, list anything you were not sure about.</code><button type="button" class="copy">Copy</button></div>
-    </div>
+  <div class="prompts">
+    <h4><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;color:var(--gold2)"><path d="M9 3h6"/><path d="M10 3v6l-5.5 9a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7.5 15h9"/></svg>Lines you can copy into your instruction set</h4>
+    <div class="prompt"><code>Use only the input and the reference pack I give you.</code><button type="button" class="copy">Copy</button></div>
+    <div class="prompt"><code>If any information is missing, write "Missing". Do not guess.</code><button type="button" class="copy">Copy</button></div>
+    <div class="prompt"><code>Give the output as a table with these columns: [your columns].</code><button type="button" class="copy">Copy</button></div>
+    <div class="prompt"><code>At the end, list anything you were not sure about.</code><button type="button" class="copy">Copy</button></div>
   </div>
+</section>
 
-  <div class="zone" style="--step-c:var(--blue)">
-    <div class="zone-head">
-      <span class="num">7</span>
-      <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5"/><path d="M12 6c2-1.5 5-2 8-1.5v13c-3-.5-6 0-8 1.5"/><path d="M12 6v13"/></svg>
-      <h3>Reference pack</h3>
-      <span class="m">4 min</span>
-    </div>
-    <p class="hint">Approved material the AI may use. Nothing personal or secret.</p>
-    <div class="table-scroll">
-      <table class="reg">
-        <thead><tr><th scope="col">Item</th><th scope="col">Approved by</th><th scope="col">Version or date</th></tr></thead>
-        <tbody>
-          <tr><td><input type="text" data-k="r1a" aria-label="Item 1"></td><td><input type="text" data-k="r1b" aria-label="Item 1 approved by"></td><td><input type="text" data-k="r1c" aria-label="Item 1 version or date"></td></tr>
-          <tr><td><input type="text" data-k="r2a" aria-label="Item 2"></td><td><input type="text" data-k="r2b" aria-label="Item 2 approved by"></td><td><input type="text" data-k="r2c" aria-label="Item 2 version or date"></td></tr>
-          <tr><td><input type="text" data-k="r3a" aria-label="Item 3"></td><td><input type="text" data-k="r3b" aria-label="Item 3 approved by"></td><td><input type="text" data-k="r3c" aria-label="Item 3 version or date"></td></tr>
-        </tbody>
-      </table>
-    </div>
+<!-- 6 -->
+<section class="zone page" id="s6" style="--step-c:var(--blue)">
+  <p class="side-label">Back</p>
+  <div class="zone-head">
+    <span class="num">7</span>
+    <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5"/><path d="M12 6c2-1.5 5-2 8-1.5v13c-3-.5-6 0-8 1.5"/><path d="M12 6v13"/></svg>
+    <h3>Reference pack</h3>
+    <span class="m">4 min</span>
   </div>
-
-  <div class="zone checkpoint" style="--step-c:var(--orange)">
-    <div class="zone-head">
-      <span class="num">8</span>
-      <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18"/><path d="M6 4h11l-2.5 4L17 12H6"/></svg>
-      <h3>Checkpoint</h3>
-      <span class="m">3 min</span>
-    </div>
-    <p class="hint">Where would a mistake cost the most? Put the check just before it.</p>
-    <div class="grid2">
-      <label class="f"><span>Costliest mistake</span><input type="text" data-k="cMistake"></label>
-      <label class="f"><span>Check happens before</span><input type="text" data-k="cBefore"></label>
-      <label class="f"><span>Who checks</span><input type="text" data-k="cWho"></label>
-      <label class="f"><span>What they check</span><input type="text" data-k="cWhat"></label>
-    </div>
+  <p class="hint">Approved material the AI may use. Nothing personal or secret.</p>
+  <div class="table-scroll">
+    <table class="reg">
+      <thead><tr><th scope="col">Item</th><th scope="col">Approved by</th><th scope="col">Version or date</th></tr></thead>
+      <tbody>
+        <tr><td><input type="text" data-k="r1a" aria-label="Item 1"></td><td><input type="text" data-k="r1b" aria-label="Item 1 approved by"></td><td><input type="text" data-k="r1c" aria-label="Item 1 version or date"></td></tr>
+        <tr><td><input type="text" data-k="r2a" aria-label="Item 2"></td><td><input type="text" data-k="r2b" aria-label="Item 2 approved by"></td><td><input type="text" data-k="r2c" aria-label="Item 2 version or date"></td></tr>
+        <tr><td><input type="text" data-k="r3a" aria-label="Item 3"></td><td><input type="text" data-k="r3b" aria-label="Item 3 approved by"></td><td><input type="text" data-k="r3c" aria-label="Item 3 version or date"></td></tr>
+      </tbody>
+    </table>
   </div>
+</section>
 
-  <div class="zone two">
-    <div class="subcard" style="--step-c:var(--royal2)">
-      <div class="zone-head">
-        <span class="num">9</span>
-        <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6"/><path d="M10 2v5l-6 10a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3L14 7V2"/><path d="M8 14h8"/></svg>
-        <h3>Test status</h3>
-      </div>
-      <fieldset class="f">
-        <legend>Where are you now?</legend>
-        <div class="chips">
-          <label><input type="radio" name="test" value="Not tested" data-k="test"> Not tested</label>
-          <label><input type="radio" name="test" value="Testing" data-k="test"> Testing</label>
-          <label><input type="radio" name="test" value="Passed" data-k="test"> Passed</label>
-        </div>
-      </fieldset>
-      <label class="f"><span>Result compared with your "today" time</span><input type="text" data-k="testResult"></label>
-    </div>
-    <div class="subcard" style="--step-c:var(--pink)">
-      <div class="zone-head">
-        <span class="num">10</span>
-        <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-9h6v6l-9 9-6-6z"/><circle cx="15.5" cy="8.5" r="1.4"/></svg>
-        <h3>Version and owner</h3>
-      </div>
-      <div class="grid2 tight">
-        <label class="f"><span>Version</span><input type="text" data-k="ver" placeholder="v1"></label>
-        <label class="f"><span>Date</span><input type="text" data-k="date"></label>
-      </div>
-      <label class="f"><span>Owner (who is responsible)</span><input type="text" data-k="owner"></label>
-      <label class="f"><span>What changed in this version</span><input type="text" data-k="changed"></label>
-    </div>
+<!-- 7 -->
+<section class="zone checkpoint page" id="s7" style="--step-c:var(--orange)">
+  <p class="side-label">Back</p>
+  <div class="zone-head">
+    <span class="num">8</span>
+    <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18"/><path d="M6 4h11l-2.5 4L17 12H6"/></svg>
+    <h3>Checkpoint</h3>
+    <span class="m">3 min</span>
+  </div>
+  <p class="hint">Where would a mistake cost the most? Put the check just before it.</p>
+  <div class="grid2">
+    <label class="f"><span>Costliest mistake</span><input type="text" data-k="cMistake"></label>
+    <label class="f"><span>Check happens before</span><input type="text" data-k="cBefore"></label>
+    <label class="f"><span>Who checks</span><input type="text" data-k="cWho"></label>
+    <label class="f"><span>What they check</span><input type="text" data-k="cWhat"></label>
   </div>
 
   <div class="stop" role="note">
@@ -237,30 +225,91 @@
   </div>
 </section>
 
-<div class="actions">
-  <button type="button" class="btn" id="printBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Print both sides</button>
-  <button type="button" class="btn ghost" id="clearBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>Clear my card</button>
-  <span class="saved" id="saved" aria-live="polite"></span>
-</div>
-
-<section class="next">
-  <div class="badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15s-1-5 4-10c4-4 10-4 10-4s0 6-4 10c-5 5-10 4-10 4z"/><path d="M9 15l-4 4"/><circle cx="14" cy="9" r="1.5"/></svg></div>
-  <div>
-    <h3>Do this now</h3>
-    <p>Pick one task you do every week. Fill the front of the card today. Show it to your instructor before you build the back.</p>
+<!-- 8 -->
+<section class="page" id="s8">
+  <p class="side-label">Back</p>
+  <div class="zone two">
+  <div class="subcard" style="--step-c:var(--royal2)">
+    <div class="zone-head">
+      <span class="num">9</span>
+      <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6"/><path d="M10 2v5l-6 10a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3L14 7V2"/><path d="M8 14h8"/></svg>
+      <h3>Test status</h3>
+    </div>
+    <fieldset class="f">
+      <legend>Where are you now?</legend>
+      <div class="chips">
+        <label><input type="radio" name="test" value="Not tested" data-k="test"> Not tested</label>
+        <label><input type="radio" name="test" value="Testing" data-k="test"> Testing</label>
+        <label><input type="radio" name="test" value="Passed" data-k="test"> Passed</label>
+      </div>
+    </fieldset>
+    <label class="f"><span>Result compared with your "today" time</span><input type="text" data-k="testResult"></label>
+  </div>
+  <div class="subcard" style="--step-c:var(--pink)">
+    <div class="zone-head">
+      <span class="num">10</span>
+      <svg class="i step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-9h6v6l-9 9-6-6z"/><circle cx="15.5" cy="8.5" r="1.4"/></svg>
+      <h3>Version and owner</h3>
+    </div>
+    <div class="grid2 tight">
+      <label class="f"><span>Version</span><input type="text" data-k="ver" placeholder="v1"></label>
+      <label class="f"><span>Date</span><input type="text" data-k="date"></label>
+    </div>
+    <label class="f"><span>Owner (who is responsible)</span><input type="text" data-k="owner"></label>
+    <label class="f"><span>What changed in this version</span><input type="text" data-k="changed"></label>
+  </div>
   </div>
 </section>
 
-<footer>
-  <dl>
-    <dt>Segment</dt><dd class="mono">AAI-E-MC4-S01-CARD01</dd>
-    <dt>Module</dt><dd>AAI-E-MC4 · Section 4.1 Build the Method</dd>
-    <dt>Type</dt><dd>Prompt Card · Theory · 0.5 hours</dd>
-    <dt>Mapped criteria</dt><dd class="mono">PC 1.1 to 1.4, PC 2.1 to 2.5</dd>
-  </dl>
-  <p>Swift AI Academy · Draft for review</p>
-</footer>
+<!-- 9: final -->
+<section class="page done-page" id="pFinal">
+  <div class="done-badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></div>
+  <h2>That's the whole card.</h2>
+  <p class="hint">Print both sides to hand in, or go back to any step to finish filling it.</p>
+  <div class="actions" style="justify-content:center">
+    <button type="button" class="btn" id="printBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Print both sides</button>
+    <button type="button" class="btn ghost" id="clearBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>Clear my card</button>
+  </div>
+  <p class="saved" id="saved" aria-live="polite"></p>
+
+  <section class="next">
+    <div class="badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15s-1-5 4-10c4-4 10-4 10-4s0 6-4 10c-5 5-10 4-10 4z"/><path d="M9 15l-4 4"/><circle cx="14" cy="9" r="1.5"/></svg></div>
+    <div>
+      <h3>Do this now</h3>
+      <p>Pick one task you do every week. Fill the front of the card today. Show it to your instructor before you build the back.</p>
+    </div>
+  </section>
+
+  <button type="button" class="btn ghost" id="restartBtn" style="margin-top:1.5rem">Back to the start screen</button>
+
+  <footer>
+    <dl>
+      <dt>Segment</dt><dd class="mono">AAI-E-MC4-S01-CARD01</dd>
+      <dt>Module</dt><dd>AAI-E-MC4 · Section 4.1 Build the Method</dd>
+      <dt>Type</dt><dd>Prompt Card · Theory · 0.5 hours</dd>
+      <dt>Mapped criteria</dt><dd class="mono">PC 1.1 to 1.4, PC 2.1 to 2.5</dd>
+    </dl>
+    <p>Swift AI Academy · Draft for review</p>
+  </footer>
+</section>
+
 </main>
+
+<footer class="deck-foot" id="deckFoot" hidden>
+  <button type="button" class="navbtn back" id="backBtn">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    Back
+  </button>
+  <div class="deck-progress">
+    <div class="bar"><div class="fill" id="deckFill"></div></div>
+    <span id="deckCount">1 / 10</span>
+  </div>
+  <button type="button" class="navbtn next" id="nextBtn">
+    Next
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </button>
+</footer>
+
 <script src="script.js" defer></script>
 </body>
 </html>
